@@ -134,7 +134,11 @@ a { color: inherit; }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .bar { background: rgba(19, 12, 8, .97); } }
 .bar .wrap { padding-top: 10px; }
-.search { position: relative; }
+.bar-row { display: flex; gap: 8px; }
+.search { position: relative; flex: 1; min-width: 0; }
+.cats-btn { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 14px; border-radius: 14px; background: var(--gold); color: #1b1006; font-size: .92rem; font-weight: 600; }
+.cats-btn svg { width: 18px; height: 18px; }
+.cats-btn:hover { background: var(--gold-hi); }
 .search > svg { position: absolute; inset-inline-start: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--muted); pointer-events: none; }
 .search input {
   width: 100%; height: 46px; padding-inline: 42px 46px;
@@ -290,6 +294,14 @@ a { color: inherit; }
 .total output { font-family: var(--font-head); font-size: 1.75rem; font-weight: 700; color: var(--gold-hi); }
 .total output.bump { animation: bump .3s ease; }
 @keyframes bump { 50% { transform: scale(1.08); } }
+/* Sections sheet (opened by the «الأقسام» button) */
+.cats-title { margin-block: 14px 4px; margin-inline: 20px 60px; font-family: var(--font-head); font-size: 1.5rem; font-weight: 600; }
+.cat-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px; padding: 12px 20px 8px; }
+.cat-tile { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; font-weight: 600; font-size: .92rem; line-height: 1.35; text-align: center; border-radius: 18px; }
+.cat-tile-ico { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 18px; color: #3a2111; background: linear-gradient(160deg, #f8e6c2, #ecc988); transition: transform .15s ease, filter .2s; }
+.cat-tile-ico svg { width: 58%; height: 58%; }
+.cat-tile:hover .cat-tile-ico { filter: brightness(1.06); }
+.cat-tile:active .cat-tile-ico { transform: scale(.95); }
 .sheet-note { margin: 8px 0 0; font-size: .8rem; color: var(--muted); text-align: center; }
 
 /* =====================================================================
@@ -490,6 +502,7 @@ a { color: inherit; }
 .fruit--blueberry i:nth-child(1) { left: .2em; top: 1.2em; }
 .fruit--blueberry i:nth-child(2) { left: 1.1em; top: 1.05em; }
 .fruit--blueberry i:nth-child(3) { left: .7em; top: .35em; }
+.fruit--orange i:nth-child(1) { left: .2em; top: .2em; width: 2.2em; height: 2.2em; border-radius: 50%; border: .18em solid #e8801a; background: radial-gradient(circle, #fff0d0 0 9%, transparent 10%), repeating-conic-gradient(#f9a23a 0 40deg, #ffe3b5 40deg 45deg); box-shadow: inset 0 0 0 .13em #ffe9c9; }
 .fruit--passion i:nth-child(1) { left: .2em; top: .2em; width: 2.2em; height: 2.2em; border-radius: 50%; background: radial-gradient(circle, #3a1a0a 0 .07em, transparent .1em) 0 0 / .42em .4em, radial-gradient(circle, #ffc93a 0 52%, #f3a21b 62%, #f6e6c8 64% 72%, #6b2d5c 74%, #4a1d40 100%); }
 
 /* Frappé: the cream breathes */
@@ -532,7 +545,7 @@ a { color: inherit; }
 .kleicha i.up { border-top-color: #4b2410; border-right-color: #4b2410; }
 .kleicha i.dn { border-bottom-color: #4b2410; border-left-color: #4b2410; }
 .croissant { width: 9em; height: 5.7em; }
-.croissant i { position: absolute; left: 50%; top: 5.1em; border-radius: 50%; background: radial-gradient(circle, #5b6a26 0 .07em, transparent .09em) 0 0 / .5em .42em, radial-gradient(circle, rgba(255,245,215,.8) 0 .05em, transparent .07em) .2em .1em / .6em .5em, radial-gradient(ellipse at 50% 28%, #f6cf86, #d9953f 52%, #a3601f 92%); box-shadow: inset 0 -.25em .35em rgba(90,45,12,.5), 0 .08em .12em rgba(0,0,0,.25); }
+.croissant i { position: absolute; left: 50%; top: 5.1em; border-radius: 50%; background: radial-gradient(ellipse at 50% 28%, #f6cf86, #d9953f 52%, #a3601f 92%); box-shadow: inset 0 -.25em .35em rgba(90,45,12,.5), 0 .08em .12em rgba(0,0,0,.25); }
 .cookie { width: 6.6em; height: 6.7em; -webkit-mask: radial-gradient(circle at 96% 10%, transparent 1.3em, #000 1.35em); mask: radial-gradient(circle at 96% 10%, transparent 1.3em, #000 1.35em); }
 .ck { position: absolute; left: 0; top: 0; width: 6.6em; height: 6.3em; border-radius: 50% 48% 52% 50% / 52% 50% 48% 50%; background: radial-gradient(circle at 30% 25%, rgba(255,230,170,.5), transparent 40%), radial-gradient(circle at 60% 60%, #c98b45, #b0702f 70%, #8f5520); box-shadow: 0 .3em 0 #6e3f17; }
 .ck i { position: absolute; width: 1.05em; height: .85em; border-radius: .22em .32em .2em .3em; background: linear-gradient(140deg, #6a3a1e, #2b140a 70%); box-shadow: inset .08em .08em 0 rgba(255,255,255,.12); }
@@ -565,6 +578,8 @@ a { color: inherit; }
 .tart b:nth-of-type(1) { left: 1.5em; }
 .tart b:nth-of-type(2) { left: 3.5em; bottom: 2.55em; background: radial-gradient(circle at 35% 30%, #a9b8ff, #3b3f9a 60%, #1f1f5a); }
 .tart b:nth-of-type(3) { left: 5.4em; }
+
+.sweet--cheese i { box-shadow: inset 0 -.25em .35em rgba(90,45,12,.5), inset 0 .42em .1em -.12em #fff3c4, 0 .08em .12em rgba(0,0,0,.25); }
 
 /* Real photo (optional img field) — shown over the drawing */
 .photo { position: absolute; inset: 0; z-index: 2; display: block; }
@@ -610,12 +625,18 @@ a { color: inherit; }
   <!-- ===================== STICKY SEARCH + CATEGORIES ===================== -->
   <div class="bar" id="bar">
     <div class="wrap">
+      <div class="bar-row">
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search"autocomplete="off" enterkeyhint="search" spellcheck="false">
         <button class="search-clear" id="q-clear" type="button" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
+      </div>
+      <button class="cats-btn" id="cats-btn" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
+        <span data-t="catsBtn"></span>
+      </button>
       </div>
       <nav class="cats" id="cats"></nav>
     </div>
@@ -678,8 +699,9 @@ const CATEGORIES = [
   { id: "smoothies", name: { ar: "سموذي", en: "Smoothies" },  blurb: { ar: "فواكه مخفوقة مع الثلج.", en: "Fruit blended with ice." } },
   { id: "frappe", name: { ar: "فرابيه", en: "Frappé" },       blurb: { ar: "قهوة مخفوقة مع الثلج والكريمة.", en: "Coffee blended with ice and cream." } },
   { id: "milkshake", name: { ar: "ميلك شيك", en: "Milkshake" }, blurb: { ar: "مخفوق كريمي وبارد.", en: "Thick, creamy and cold." } },
-  { id: "mojito", name: { ar: "موهيتو", en: "Mojito" },       blurb: { ar: "منعش بالنعناع والليمون.", en: "Fresh with mint and lime." } },
-  { id: "sweets", name: { ar: "حلويات",        en: "Sweets" },    blurb: { ar: "كيك وتارت وكوكيز.", en: "Cakes, tarts and cookies." } },
+  { id: "mojito", name: { ar: "موهيتو", en: "Mojito" },       blurb: { ar: "بارد ومنعش، بخمس نكهات.", en: "Cold and fresh, in five flavours." } },
+  { id: "sandwiches", name: { ar: "سندويجات", en: "Sandwiches" }, blurb: { ar: "تُحضَّر طازجة.", en: "Made fresh." } },
+  { id: "sweets", name: { ar: "حلويات",        en: "Sweets" },    blurb: { ar: "كيك وكرواسون وتارت وكوكيز.", en: "Cakes, croissants, tarts and cookies." } },
   { id: "addons", name: { ar: "إضافات",        en: "Add-ons" },   blurb: { ar: "فوق الحلويات.", en: "On top of your sweets." } },
 ];
 
@@ -871,9 +893,39 @@ const ITEMS = [
     art: { vessel: "shake", fill: 86, straw: true, whip: "plain", top: "oreo", layers: [["chocolate", .8], ["shakeOreo", 6]] } },
   /* ---------- Mojito ---------- */
   { id: "mojito", cat: "mojito", price: 4000, sizes: false, extras: [], badges: [], img: "",
-    name: { ar: "موهيتو", en: "Mojito" },
-    desc: { ar: "ليمون ونعناع وصودا فوق الثلج.", en: "Lime, mint and soda over ice." },
-    art: { vessel: "glass", fill: 86, ice: true, straw: true, layers: [["mintSmooth", 2.5], ["sodaSmooth", 5]] } },
+    name: { ar: "موهيتو ليمون ونعناع", en: "Lemon Mint Mojito" },
+    desc: { ar: "ليمون ونعناع وصودا فوق الثلج.", en: "Lemon, mint and soda over ice." },
+    art: { vessel: "glass", fill: 86, ice: true, straw: true, garnish: ["mint", "lemon"], layers: [["mojMint", 1]] } },
+  { id: "strawberry-mojito", cat: "mojito", price: 4000, sizes: false, extras: [], badges: [], img: "",
+    name: { ar: "موهيتو فراولة", en: "Strawberry Mojito" },
+    desc: { ar: "فراولة وصودا فوق الثلج.", en: "Strawberry and soda over ice." },
+    art: { vessel: "glass", fill: 86, ice: true, straw: true, fruit: "strawberry", layers: [["mojStrawberry", 1]] } },
+  { id: "passion-mojito", cat: "mojito", price: 4000, sizes: false, extras: [], badges: [], img: "",
+    name: { ar: "موهيتو باشن فروت", en: "Passion Fruit Mojito" },
+    desc: { ar: "باشن فروت وصودا فوق الثلج.", en: "Passion fruit and soda over ice." },
+    art: { vessel: "glass", fill: 86, ice: true, straw: true, fruit: "passion", layers: [["mojPassion", 1]] } },
+  { id: "orange-mojito", cat: "mojito", price: 4000, sizes: false, extras: [], badges: [], img: "",
+    name: { ar: "موهيتو برتقال", en: "Orange Mojito" },
+    desc: { ar: "برتقال وصودا فوق الثلج.", en: "Orange and soda over ice." },
+    art: { vessel: "glass", fill: 86, ice: true, straw: true, fruit: "orange", layers: [["mojOrange", 1]] } },
+  { id: "blueberry-mojito", cat: "mojito", price: 4000, sizes: false, extras: [], badges: [], img: "",
+    name: { ar: "موهيتو بلوبيري", en: "Blueberry Mojito" },
+    desc: { ar: "بلوبيري وصودا فوق الثلج.", en: "Blueberry and soda over ice." },
+    art: { vessel: "glass", fill: 86, ice: true, straw: true, fruit: "blueberry", layers: [["mojBlueberry", 1]] } },
+
+  /* ---------- Sandwiches ---------- */
+  { id: "club-sandwich", cat: "sandwiches", price: 4500, sizes: false, extras: [], badges: [], img: "images/club-sandwich.jpg",
+    name: { ar: "كلوب ساندويج", en: "Club Sandwich" },
+    desc: { ar: "دجاج مسلوق مع الخضروات.", en: "Boiled chicken with vegetables." },
+    art: { sweet: "sandwich" } },
+  { id: "salami-sandwich", cat: "sandwiches", price: 4500, sizes: false, extras: [], badges: [], img: "images/salami-sandwich.jpg",
+    name: { ar: "ساندويج سلامي لحم", en: "Beef Salami Sandwich" },
+    desc: { ar: "سلامي لحم مع الخضروات وصلصة الجبن.", en: "Beef salami with vegetables and cheese sauce." },
+    art: { sweet: "sandwich" } },
+  { id: "smoked-chicken-sandwich", cat: "sandwiches", price: 5000, sizes: false, extras: [], badges: [], img: "images/smoked-chicken-sandwich.jpg",
+    name: { ar: "ساندويج دجاج مدخّن", en: "Smoked Chicken Sandwich" },
+    desc: { ar: "دجاج مدخّن مع الجبن والخضروات.", en: "Smoked chicken with cheese and vegetables." },
+    art: { sweet: "sandwich" } },
 
   /* ---------- Sweets ---------- */
   { id: "tart", cat: "sweets", price: 4000, sizes: false, extras: [], badges: [], img: "images/tart.jpg",
@@ -908,6 +960,18 @@ const ITEMS = [
     name: { ar: "براونيز", en: "Brownies" },
     desc: { ar: "براونيز بالشوكولاتة.", en: "Chocolate brownies." },
     art: { sweet: "brownie" } },
+  { id: "london-cake", cat: "sweets", price: 5000, sizes: false, extras: [], badges: [], img: "",
+    name: { ar: "لندن كيك", en: "London Cake" },
+    desc: { ar: "قطعة لندن كيك.", en: "A slice of London cake." },
+    art: { sweet: "brownie" } },
+  { id: "croissant-plain", cat: "sweets", price: 3000, sizes: false, extras: [], badges: [], img: "",
+    name: { ar: "كرواسون سادة", en: "Plain Croissant" },
+    desc: { ar: "كرواسون سادة مورّق.", en: "Plain, flaky croissant." },
+    art: { sweet: "croissant" } },
+  { id: "croissant-cheese", cat: "sweets", price: 3000, sizes: false, extras: [], badges: [], img: "",
+    name: { ar: "كرواسون بالجبن", en: "Cheese Croissant" },
+    desc: { ar: "كرواسون مورّق محشي بالجبن.", en: "Flaky croissant filled with cheese." },
+    art: { sweet: "croissant", style: "cheese" } },
 
   /* ---------- Add-ons ---------- */
   { id: "syrup", cat: "addons", price: 1000, sizes: false, extras: [], badges: [], img: "", pick: false,
@@ -931,7 +995,7 @@ const BADGES = {
   signature:  { ar: "وصفة البيت", en: "Signature" },
 };
 
-/* Drink layer colours for the drawings. Add one here to invent a new drink.
+/* Drink layer colours (or gradients) for the drawings. Add one here to invent a new drink.
    tex (optional): foam, spice, seeds, pulp, fizz */
 const LAYERS = {
   espresso:     { color: "#3a1f12" },
@@ -958,8 +1022,11 @@ const LAYERS = {
   soda:         { color: "#f3d98f", tex: "fizz" },
   passionBlend: { color: "#f3a722", tex: "blend" },
   frappeSmooth: { color: "#c79b70" },
-  mintSmooth:   { color: "#cfe08a" },
-  sodaSmooth:   { color: "#f3e7b5" },
+  mojMint:       { color: "linear-gradient(#f3e7b5, #cfe08a 60%, #9cc25a)" },
+  mojStrawberry: { color: "linear-gradient(#f9dcc8, #ea7d8c 55%, #c9304e)" },
+  mojPassion:    { color: "linear-gradient(#f9e7ae, #f6bb3f 55%, #e08e12)" },
+  mojOrange:     { color: "linear-gradient(#fbe3b4, #f79f42 55%, #e26f14)" },
+  mojBlueberry:  { color: "linear-gradient(#e3d3ea, #8a66b8 55%, #4a3187)" },
   mango:        { color: "#f6a821", tex: "blend" },
   blueberry:    { color: "#6a4592", tex: "blend" },
   strawberry:   { color: "#e0566f", tex: "blend" },
@@ -977,7 +1044,7 @@ const TEXT = {
   ar: {
     langLabel: "English", langAria: "English: عرض القائمة بالإنجليزية",
     skip: "انتقل إلى القائمة", menuWord: "القائمة",
-    search: "ابحث: لاتيه، موكا، كوكيز…", searchAria: "ابحث في القائمة", clear: "مسح البحث", catsAria: "أقسام القائمة",
+    search: "ابحث: لاتيه، كوكيز…", searchAria: "ابحث في القائمة", clear: "مسح البحث", catsAria: "أقسام القائمة", catsBtn: "الأقسام",
     pick: "اختيار اليوم", pickNote: "يتجدد كل يوم", from: "من",
     none: "ماكو شي بهالاسم… جرّب كلمة ثانية.",
     results: { zero: "لا توجد نتائج", one: "نتيجة واحدة", two: "نتيجتان", few: "{n} نتائج", many: "{n} نتيجة", other: "{n} نتيجة" },
@@ -991,7 +1058,7 @@ const TEXT = {
   en: {
     langLabel: "عربي", langAria: "عربي: Show the menu in Arabic",
     skip: "Skip to menu", menuWord: "Menu",
-    search: "Search: latte, mocha, cookie…", searchAria: "Search the menu", clear: "Clear search", catsAria: "Menu sections",
+    search: "Search: latte, cookie…", searchAria: "Search the menu", clear: "Clear search", catsAria: "Menu sections", catsBtn: "Sections",
     pick: "Today's pick", pickNote: "changes daily", from: "from",
     none: "Nothing by that name. Try another word.",
     results: { zero: "No results", one: "1 result", other: "{n} results" },
@@ -1051,6 +1118,18 @@ function normalize(s) {
 }
 
 const ICON = {
+  /* section tiles, keyed by CATEGORIES id */
+  cats: {
+    hot: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20h25v8a11 11 0 0 1-11 11h-3A11 11 0 0 1 9 28z"/><path d="M34 22h2a5 5 0 0 1 0 10h-2.5M7 43h30M16 15c-3-3 3-5 0-9M26 15c-3-3 3-5 0-9"/></svg>',
+    iced: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14h24l-3 28H15z"/><path d="M13 22h22M27 14l4-10h5"/><rect x="17" y="26" width="6" height="6" rx="1"/><rect x="25" y="31" width="6" height="6" rx="1"/></svg>',
+    smoothies: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 16h22v20a7 7 0 0 1-7 7h-8a7 7 0 0 1-7-7z"/><path d="M11 16h26M27 16l3-12"/><path d="M24 38c-4-3-6-5-6-8.5a3.2 3.2 0 0 1 6-1.5 3.2 3.2 0 0 1 6 1.5c0 3.5-2 5.5-6 8.5z"/></svg>',
+    frappe: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h24M14 20l3 23h14l3-23"/><path d="M14 20a10 10 0 0 1 20 0M24 10V4h6M16 31h16"/></svg>',
+    milkshake: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21h20l-3 18H16zM15 43h16M18 39l-3 4M28 39l3 4"/><path d="M33 24h3a4 4 0 0 1 0 9h-4.5M14 21c-2-4 2-6 4-5 0-5 8-7 10-1 4-2 7 2 4 6"/><circle cx="23" cy="8" r="2.5"/></svg>',
+    mojito: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16h22l-3 27H15z"/><path d="M13 23h20M21 16 18 4"/><path d="M30 16a7 7 0 1 1 5 5M36 14l-4-4M36 14l5-4M36 14v6"/><path d="M18 37c0-6 4-9 10-9 0 6-3 9-8 9zM18 39l6-7"/></svg>',
+    sandwiches: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21c0-9 8-12 18-12s18 3 18 12z"/><path d="M6 26c3 0 3 3 6 3s3-3 6-3 3 3 6 3 3-3 6-3 3 3 6 3 3-3 6-3M7 34h34v1a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5zM17 15h.01M24 13h.01M31 15h.01"/></svg>',
+    sweets: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 24 30 10c6 2 10 7 12 14z"/><path d="M6 24h36v16H6zM6 32h36"/><circle cx="27" cy="7" r="3"/></svg>',
+    addons: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 6h10v5l5 7v21a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V18l5-7zM19 11h10"/><path d="M24 24v12M18 30h12"/></svg>',
+  },
   close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
 };
 
@@ -1096,8 +1175,8 @@ function kleichaArcs() {
 }
 
 function croissantLobes() {
-  const lobes = [[-88, 1.2, 1.7], [-60, 1.7, 2.4], [-30, 2.1, 3], [0, 2.4, 3.4], [30, 2.1, 3], [60, 1.7, 2.4], [88, 1.2, 1.7]];
-  return lobes.map(([deg, w, h], i) => `<i style="width:${w}em;height:${h}em;margin:${-h / 2}em 0 0 ${-w / 2}em;transform:rotate(${deg}deg) translateY(-2.3em);z-index:${10 - Math.abs(i - 3)}"></i>`).join("");
+  const lobes = [[-100, 1.5, 1.1], [-72, 2.2, 1.9], [-38, 2.6, 2.7], [0, 2.9, 3.2], [38, 2.6, 2.7], [72, 2.2, 1.9], [100, 1.5, 1.1]];
+  return lobes.map(([deg, w, h], i) => `<i style="width:${w}em;height:${h}em;margin:${-h / 2}em 0 0 ${-w / 2}em;transform:rotate(${deg}deg) translateY(-2.5em);z-index:${10 - Math.abs(i - 3)}"></i>`).join("");
 }
 
 const BERRIES = [[1.2, .25], [2.4, .35], [3.6, .2], [4.8, .3], [5.9, .18], [6.5, -.3], [3, -.25], [5.2, -.45]]
@@ -1111,7 +1190,7 @@ function sweetHTML(a) {
     tart:       `<span class="sweet tart${mod}"><i class="tt-crust"></i><i class="tt-fill"></i><b></b><b></b><b></b></span>`,
     brownie:    '<span class="sweet brownie"><i class="bw-top"></i><i class="bw-side"></i><i class="bw-front"></i></span>',
     kleicha:    `<span class="sweet kleicha">${kleichaArcs()}</span>`,
-    croissant:  `<span class="sweet croissant">${croissantLobes()}</span>`,
+    croissant:  `<span class="sweet croissant${mod}">${croissantLobes()}</span>`,
     icecream:   '<span class="sweet icecream"><span class="ic-scoops"><i class="ic-s ic-s1"></i><i class="ic-s ic-s2"></i><i class="ic-s ic-s3"></i></span></span>',
     cookie:     `<span class="sweet cookie${mod}"><span class="ck"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>`,
   }[a.sweet] || "";
@@ -1397,8 +1476,26 @@ function openSheet(id, trigger) {
   sheet.item = it;
   sheet.size = SIZES[0] ? SIZES[0].id : null;
   sheet.extras = new Set();
-  sheet.lastFocus = trigger || document.activeElement;
   renderSheet();
+  showSheet(trigger);
+}
+
+/* The «الأقسام» button: every section as a tile. */
+function openCats(trigger) {
+  clearTimeout(sheet.closeTimer);
+  sheet.item = null;
+  sheetEl.innerHTML = `
+    <span class="grab" aria-hidden="true"></span>
+    <button class="sheet-close" type="button" data-close aria-label="${esc(T("close"))}">${ICON.close}</button>
+    <h2 class="cats-title" id="sheet-title">${esc(T("catsBtn"))}</h2>
+    <div class="cat-tiles">${CATEGORIES
+      .filter((c) => visibleItems().some((it) => it.cat === c.id))
+      .map((c) => `<button class="cat-tile" type="button" data-cat="${esc(c.id)}"><span class="cat-tile-ico">${ICON.cats[c.id] || ""}</span><span>${esc(L(c.name))}</span></button>`).join("")}</div>`;
+  showSheet(trigger);
+}
+
+function showSheet(trigger) {
+  sheet.lastFocus = trigger || document.activeElement;
   sheetEl.style.transform = "";
   sheetWrap.hidden = false;
   document.documentElement.classList.add("sheet-open");
@@ -1417,7 +1514,7 @@ function closeSheet() {
   setPageInert(false);
   const done = () => { sheetWrap.hidden = true; sheetEl.innerHTML = ""; };
   if (reduceMotion.matches) done(); else sheet.closeTimer = setTimeout(done, 340);
-  const back = sheet.lastFocus && document.contains(sheet.lastFocus) ? sheet.lastFocus : $(`[data-open="${sheet.item.id}"]`);
+  const back = sheet.lastFocus && document.contains(sheet.lastFocus) ? sheet.lastFocus : sheet.item && $(`[data-open="${sheet.item.id}"]`);
   if (back) back.focus({ preventScroll: true });
 }
 
@@ -1447,7 +1544,15 @@ sheetEl.addEventListener("change", (e) => {
   updateTotal();
 });
 $("#sheet-backdrop").addEventListener("click", closeSheet);
-sheetEl.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeSheet(); });
+sheetEl.addEventListener("click", (e) => {
+  if (e.target.closest("[data-close]")) closeSheet();
+  const tile = e.target.closest(".cat-tile");
+  if (!tile) return;
+  closeSheet();
+  if ($("#q").value) clearSearch(false);   // a search may be hiding that section
+  jumpToCat(tile.dataset.cat);
+});
+$("#cats-btn").addEventListener("click", (e) => openCats(e.currentTarget));
 
 /* Swipe down to close (only when the sheet is scrolled to the top). */
 let drag = null;
