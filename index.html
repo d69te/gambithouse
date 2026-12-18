@@ -581,6 +581,38 @@ a { color: inherit; }
 
 .sweet--cheese i { box-shadow: inset 0 -.25em .35em rgba(90,45,12,.5), inset 0 .42em .1em -.12em #fff3c4, 0 .08em .12em rgba(0,0,0,.25); }
 
+/* Food (burgers, rolls, rice): stacked top → bottom, all classes prefixed bg-/rl-/rz- */
+.burger, .roll { display: flex; flex-direction: column; align-items: center; }
+.burger i, .roll i, .rice i, .rice b { display: block; flex: none; }
+.burger { width: 8em; }
+.bg-top { width: 7.4em; height: 2.8em; border-radius: 50% 50% 10% 10% / 90% 90% 10% 10%; background: radial-gradient(.14em .08em at 22% 35%, #fff3d2 90%, transparent), radial-gradient(.14em .08em at 40% 22%, #fff3d2 90%, transparent), radial-gradient(.14em .08em at 58% 30%, #fff3d2 90%, transparent), radial-gradient(.14em .08em at 74% 42%, #fff3d2 90%, transparent), radial-gradient(.14em .08em at 32% 55%, #fff3d2 90%, transparent), radial-gradient(.14em .08em at 50% 48%, #fff3d2 90%, transparent), radial-gradient(.14em .08em at 66% 60%, #fff3d2 90%, transparent), radial-gradient(.14em .08em at 84% 62%, #fff3d2 90%, transparent), radial-gradient(.14em .08em at 16% 62%, #fff3d2 90%, transparent), radial-gradient(ellipse at 40% 25%, #f2b860, #d2862f 55%, #9c5a1c); box-shadow: inset 0 -.2em .3em rgba(90,45,12,.45); position: relative; z-index: 4; }
+.bg-tomato { width: 7em; height: .42em; margin-top: -.08em; border-radius: .2em; background: linear-gradient(180deg, #ef5a45, #b8231c); position: relative; z-index: 3; }
+.bg-lettuce { width: 7.9em; height: .55em; margin-top: -.12em; background: linear-gradient(180deg, #9ed45a, #4f9a2a); clip-path: polygon(0 30%, 6% 0, 12% 35%, 19% 5%, 26% 40%, 33% 0, 40% 35%, 47% 5%, 54% 40%, 61% 0, 68% 35%, 75% 5%, 82% 40%, 89% 0, 95% 35%, 100% 10%, 100% 70%, 92% 100%, 84% 70%, 76% 100%, 68% 70%, 60% 100%, 52% 70%, 44% 100%, 36% 70%, 28% 100%, 20% 70%, 12% 100%, 4% 70%, 0 90%); position: relative; z-index: 2; }
+.bg-cheese, .rl-cheese { height: .75em; margin-bottom: -.45em; background: linear-gradient(180deg, #ffd34d, #f0a81c); clip-path: polygon(0 0, 100% 0, 100% 45%, 90% 45%, 84% 100%, 78% 45%, 46% 45%, 38% 85%, 30% 45%, 14% 45%, 8% 100%, 3% 45%, 0 45%); position: relative; z-index: 2; }
+.bg-cheese { width: 7.9em; margin-top: -.05em; }
+.bg-patty { width: 7.6em; height: 1.15em; margin-top: -.05em; border-radius: .5em; position: relative; z-index: 1; }
+.burger--beef .bg-patty { background: radial-gradient(circle, rgba(0,0,0,.35) 0 .05em, transparent .08em) 0 0 / .5em .35em, linear-gradient(180deg, #6b3519, #3e1c0c 60%, #2c1307); }
+.burger--chicken .bg-patty { background: radial-gradient(circle, rgba(255,235,180,.5) 0 .05em, transparent .08em) 0 0 / .45em .35em, linear-gradient(180deg, #e8a94c, #c47a2a 60%, #9a5a1c); }
+.burger--zinger .bg-patty { width: 8.1em; height: 1.35em; border-radius: .55em .7em .5em .65em; background: radial-gradient(circle, rgba(255,220,150,.55) 0 .07em, transparent .1em) 0 0 / .4em .3em, radial-gradient(circle, rgba(120,30,0,.45) 0 .05em, transparent .08em) .2em .15em / .5em .4em, linear-gradient(180deg, #e3923a, #c0601f 60%, #8e3b12); clip-path: polygon(0 20%, 5% 0, 12% 12%, 20% 0, 28% 10%, 36% 0, 45% 12%, 54% 0, 62% 10%, 70% 0, 79% 12%, 88% 0, 95% 10%, 100% 25%, 100% 80%, 94% 100%, 85% 88%, 76% 100%, 66% 88%, 56% 100%, 46% 88%, 36% 100%, 26% 88%, 16% 100%, 6% 90%, 0 78%); }
+.bg-bottom { width: 7.4em; height: 1.1em; margin-top: -.1em; border-radius: 12% 12% 40% 40% / 20% 20% 80% 80%; background: linear-gradient(180deg, #f3d39a 0 .25em, #d58b36 .4em, #a8631f); }
+.roll { width: 9.4em; }
+.rl-top { width: 9.2em; height: 1.9em; border-radius: 50% 50% 18% 18% / 100% 100% 22% 22%; background: repeating-linear-gradient(115deg, transparent 0 1.3em, rgba(255,235,190,.55) 1.3em 1.42em, transparent 1.42em 1.6em), radial-gradient(ellipse at 45% 20%, #f1c070, #cf852f 55%, #9a581b); box-shadow: inset 0 -.15em .25em rgba(90,45,12,.4); position: relative; z-index: 3; }
+.rl-cheese { width: 8.8em; margin-top: -.15em; }
+.rl-fill { width: 9em; height: 1em; margin-top: -.15em; border-radius: .4em; position: relative; z-index: 1; }
+.roll--fajita .rl-fill { background: linear-gradient(180deg, transparent 0 55%, rgba(0,0,0,.15)), repeating-linear-gradient(90deg, #d9a35a 0 .7em, #c3332a .7em 1em, #d9a35a 1em 1.6em, #4d9a35 1.6em 1.9em, #e7c78c 1.9em 2.4em, #e0b12a 2.4em 2.7em); }
+.roll--escalope .rl-fill { background: linear-gradient(180deg, #8fca50 0 28%, transparent 28%), radial-gradient(circle, rgba(255,230,160,.6) 0 .05em, transparent .08em) 0 0 / .4em .3em, linear-gradient(180deg, #e2a44e 28%, #b8702a); }
+.rl-bottom { width: 9em; height: 1.1em; margin-top: -.1em; border-radius: 15% 15% 45% 45% / 25% 25% 75% 75%; background: linear-gradient(180deg, #f3d39a 0 .25em, #d38a36 .4em, #a4611f); }
+.rice { width: 8.4em; height: 5em; }
+.rice i, .rice b { position: absolute; }
+.rz-rice { left: .8em; right: .8em; bottom: 1.9em; height: 2.6em; border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: radial-gradient(.1em .05em, #fffdf6 80%, transparent) 0 0 / .4em .25em, radial-gradient(.1em .05em, #e8dcc2 80%, transparent) .2em .12em / .4em .25em, linear-gradient(180deg, #fbf3df, #ead9b4); }
+.rice b { width: 1.05em; height: .8em; border-radius: .35em .45em .3em .4em; background: radial-gradient(circle, rgba(255,225,150,.6) 0 .05em, transparent .08em) 0 0 / .3em .25em, linear-gradient(160deg, #e7a14a, #b5661f); box-shadow: 0 .06em .1em rgba(0,0,0,.3); }
+.rice b:nth-of-type(1) { left: 2.2em; bottom: 3.2em; transform: rotate(-12deg); }
+.rice b:nth-of-type(2) { left: 3.7em; bottom: 3.75em; transform: rotate(8deg); }
+.rice b:nth-of-type(3) { left: 5.1em; bottom: 3.15em; transform: rotate(24deg); }
+.rice b:nth-of-type(4) { left: 3.3em; bottom: 2.4em; transform: rotate(-30deg) scale(.9); }
+.rz-sauce { left: 2.4em; bottom: 3.5em; width: 3.4em; height: .9em; border-radius: 50%; background: radial-gradient(ellipse, rgba(200,40,20,.75), rgba(200,40,20,0) 70%); }
+.rz-bowl { left: 0; right: 0; bottom: 0; height: 2.2em; border-radius: .15em .15em 4em 4em / .15em .15em 2.2em 2.2em; background: linear-gradient(90deg, #1b5f5b, #3aa59d 28%, #2c8c86 55%, #185551); box-shadow: inset 0 .16em 0 var(--gold-hi); }
+
 /* Real photo (optional img field) — shown over the drawing */
 .photo { position: absolute; inset: 0; z-index: 2; display: block; }
 .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -701,6 +733,7 @@ const CATEGORIES = [
   { id: "milkshake", name: { ar: "ميلك شيك", en: "Milkshake" }, blurb: { ar: "مخفوق كريمي وبارد.", en: "Thick, creamy and cold." } },
   { id: "mojito", name: { ar: "موهيتو", en: "Mojito" },       blurb: { ar: "بارد ومنعش، بخمس نكهات.", en: "Cold and fresh, in five flavours." } },
   { id: "sandwiches", name: { ar: "سندويجات", en: "Sandwiches" }, blurb: { ar: "تُحضَّر طازجة.", en: "Made fresh." } },
+  { id: "food", name: { ar: "المأكولات", en: "Food" }, blurb: { ar: "برغر وزنكر وصمون حار.", en: "Burgers, zingers and hot rolls." } },
   { id: "sweets", name: { ar: "حلويات",        en: "Sweets" },    blurb: { ar: "كيك وكرواسون وتارت وكوكيز.", en: "Cakes, croissants, tarts and cookies." } },
   { id: "addons", name: { ar: "إضافات",        en: "Add-ons" },   blurb: { ar: "فوق الحلويات.", en: "On top of your sweets." } },
 ];
@@ -931,6 +964,48 @@ const ITEMS = [
     desc: { ar: "دجاج مدخّن مع الجبن والخضروات.", en: "Smoked chicken with cheese and vegetables." },
     art: { sweet: "sandwich" } },
 
+  /* ---------- Food (no photos yet: CSS drawings) ---------- */
+  { id: "beef-burger", cat: "food", price: 6500, sizes: false, extras: [], badges: [], img: "images/beef-burger.jpg",
+    name: { ar: "همبرغر لحم", en: "Beef Burger" },
+    desc: { ar: "برغر لحم مشوي مع الخس والطماطم والصوص.", en: "Grilled beef patty with lettuce, tomato and sauce." },
+    art: { sweet: "burger", patty: "beef" } },
+  { id: "beef-cheese-burger", cat: "food", price: 7000, sizes: false, extras: [], badges: [], img: "images/beef-cheese-burger.jpg",
+    name: { ar: "همبرغر لحم بالجبن", en: "Beef Cheeseburger" },
+    desc: { ar: "برغر لحم مشوي مع شريحة جبن والخضروات.", en: "Grilled beef patty with a cheese slice and vegetables." },
+    art: { sweet: "burger", patty: "beef", cheese: true } },
+  { id: "chicken-burger", cat: "food", price: 6500, sizes: false, extras: [], badges: [], img: "images/chicken-burger.jpg",
+    name: { ar: "همبرغر دجاج", en: "Chicken Burger" },
+    desc: { ar: "برغر دجاج مع الخس والطماطم والصوص.", en: "Chicken patty with lettuce, tomato and sauce." },
+    art: { sweet: "burger", patty: "chicken" } },
+  { id: "chicken-cheese-burger", cat: "food", price: 7000, sizes: false, extras: [], badges: [], img: "images/chicken-cheese-burger.jpg",
+    name: { ar: "همبرغر دجاج بالجبن", en: "Chicken Cheeseburger" },
+    desc: { ar: "برغر دجاج مع شريحة جبن والخضروات.", en: "Chicken patty with a cheese slice and vegetables." },
+    art: { sweet: "burger", patty: "chicken", cheese: true } },
+  { id: "fajita", cat: "food", price: 7000, sizes: false, extras: [], badges: [], img: "images/fajita.jpg",
+    name: { ar: "فاهيتا", en: "Fajita" },
+    desc: { ar: "شرائح دجاج متبّلة مع الفلفل الملوّن والبصل.", en: "Seasoned chicken strips with bell peppers and onion." },
+    art: { sweet: "roll", filling: "fajita" } },
+  { id: "zinger", cat: "food", price: 7000, sizes: false, extras: [], badges: [], img: "images/zinger.jpg",
+    name: { ar: "زنكر", en: "Zinger" },
+    desc: { ar: "صدر دجاج مقرمش وحار مع الخضروات.", en: "Crispy, spicy chicken breast with vegetables." },
+    art: { sweet: "burger", patty: "zinger" } },
+  { id: "zinger-cheese", cat: "food", price: 7500, sizes: false, extras: [], badges: [], img: "images/zinger-cheese.jpg",
+    name: { ar: "زنكر بالجبن", en: "Zinger with Cheese" },
+    desc: { ar: "صدر دجاج مقرمش وحار مع الجبن والخضروات.", en: "Crispy, spicy chicken breast with cheese and vegetables." },
+    art: { sweet: "burger", patty: "zinger", cheese: true } },
+  { id: "escalope", cat: "food", price: 6000, sizes: false, extras: [], badges: [], img: "images/escalope.jpg",
+    name: { ar: "سكالب", en: "Escalope" },
+    desc: { ar: "صدر دجاج مقلي بالبقسماط مع الخضروات.", en: "Breaded fried chicken breast with vegetables." },
+    art: { sweet: "roll", filling: "escalope" } },
+  { id: "escalope-cheese", cat: "food", price: 6500, sizes: false, extras: [], badges: [], img: "images/escalope-cheese.jpg",
+    name: { ar: "سكالب بالجبن", en: "Escalope with Cheese" },
+    desc: { ar: "صدر دجاج مقلي بالبقسماط مع الجبن والخضروات.", en: "Breaded fried chicken breast with cheese and vegetables." },
+    art: { sweet: "roll", filling: "escalope", cheese: true } },
+  { id: "rizo", cat: "food", price: 6000, sizes: false, extras: [], badges: [], img: "images/rizo.jpg",
+    name: { ar: "ريزو", en: "Rizo" },
+    desc: { ar: "رز مع قطع دجاج مقرمشة وصوص حار.", en: "Rice with crispy chicken pieces and spicy sauce." },
+    art: { sweet: "rice" } },
+
   /* ---------- Sweets ---------- */
   { id: "tart", cat: "sweets", price: 4000, sizes: false, extras: [], badges: [], img: "images/tart.jpg",
     name: { ar: "تارت", en: "Tart" },
@@ -1131,6 +1206,7 @@ const ICON = {
     milkshake: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21h20l-3 18H16zM15 43h16M18 39l-3 4M28 39l3 4"/><path d="M33 24h3a4 4 0 0 1 0 9h-4.5M14 21c-2-4 2-6 4-5 0-5 8-7 10-1 4-2 7 2 4 6"/><circle cx="23" cy="8" r="2.5"/></svg>',
     mojito: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16h22l-3 27H15z"/><path d="M13 23h20M21 16 18 4"/><path d="M30 16a7 7 0 1 1 5 5M36 14l-4-4M36 14l5-4M36 14v6"/><path d="M18 37c0-6 4-9 10-9 0 6-3 9-8 9zM18 39l6-7"/></svg>',
     sandwiches: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21c0-9 8-12 18-12s18 3 18 12z"/><path d="M6 26c3 0 3 3 6 3s3-3 6-3 3 3 6 3 3-3 6-3 3 3 6 3 3-3 6-3M7 34h34v1a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5zM17 15h.01M24 13h.01M31 15h.01"/></svg>',
+    food: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="26" r="13"/><circle cx="24" cy="26" r="8"/><path d="M5 8v8a3 3 0 0 0 3 3v23M8 8v8M11 8v8a3 3 0 0 1-3 3M40 42V8c-3 2-4 7-4 12h4"/></svg>',
     sweets: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 24 30 10c6 2 10 7 12 14z"/><path d="M6 24h36v16H6zM6 32h36"/><circle cx="27" cy="7" r="3"/></svg>',
     addons: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 6h10v5l5 7v21a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V18l5-7zM19 11h10"/><path d="M24 24v12M18 30h12"/></svg>',
   },
@@ -1196,6 +1272,10 @@ function sweetHTML(a) {
     kleicha:    `<span class="sweet kleicha">${kleichaArcs()}</span>`,
     croissant:  `<span class="sweet croissant${mod}">${croissantLobes()}</span>`,
     icecream:   '<span class="sweet icecream"><span class="ic-scoops"><i class="ic-s ic-s1"></i><i class="ic-s ic-s2"></i><i class="ic-s ic-s3"></i></span></span>',
+    // Food: own classes, no ${mod}, so sweet modifiers (e.g. .sweet--cheese on croissants) never reach these
+    burger:     `<span class="sweet burger burger--${esc(a.patty || "beef")}"><i class="bg-top"></i><i class="bg-tomato"></i><i class="bg-lettuce"></i>${a.cheese ? '<i class="bg-cheese"></i>' : ""}<i class="bg-patty"></i><i class="bg-bottom"></i></span>`,
+    roll:       `<span class="sweet roll roll--${esc(a.filling || "fajita")}"><i class="rl-top"></i>${a.cheese ? '<i class="rl-cheese"></i>' : ""}<i class="rl-fill"></i><i class="rl-bottom"></i></span>`,
+    rice:       '<span class="sweet rice"><i class="rz-rice"></i><b></b><b></b><b></b><b></b><i class="rz-sauce"></i><i class="rz-bowl"></i></span>',
     cookie:     `<span class="sweet cookie${mod}"><span class="ck"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>`,
   }[a.sweet] || "";
   return `<span class="art art--sweet" aria-hidden="true">${inner}<span class="plate"></span></span>`;
